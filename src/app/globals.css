@@ -67,6 +67,20 @@
   --stage-black: oklch(13% 0.012 285);
   --stage-ink: oklch(97% 0.012 85);
   --stage-muted: oklch(86% 0.02 85);
+  --stage-black-2: oklch(19% 0.016 285);
+  --stage-purple: oklch(22% 0.07 305);
+  --stage-rule: oklch(38% 0.02 285);
+  /* Gel light, taken from the owner's stage photos */
+  --gel-amber: oklch(82% 0.13 75);
+  --gel-green: oklch(78% 0.14 165);
+  --gel-blue: oklch(74% 0.11 262);
+  /* Ticket paper: the box office, the WhatsApp chat */
+  --ticket-paper: oklch(94% 0.03 85);
+  --ticket-card: oklch(99% 0.006 85);
+  --ticket-bot: oklch(96% 0.004 85);
+  --ticket-rule: oklch(84% 0.03 80);
+  --ticket-ink: oklch(22% 0.02 60);
+  --ticket-muted: oklch(42% 0.02 60);
 
   /* Roles (light by default) */
   --color-paper: var(--light-paper);

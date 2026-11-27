@@ -16,6 +16,7 @@ import siteInspira from "@/assets/work/inspira-desk.jpg";
 import siteInspiraMobile from "@/assets/work/inspira-mob.jpg";
 import siteOpenImpro from "@/assets/work/openimpro-desk.jpg";
 import siteOmi from "@/assets/work/omi-desk.jpg";
+import ticketConfirmed from "@/assets/work/777-ticket-confirmed.jpg";
 
 /**
  * Images by key. Alt text and captions live in site.ts (per language).
@@ -38,4 +39,5 @@ export const media: Record<MediaKey, { src: StaticImageData; kind: "photo" | "pr
   siteInspiraMobile: { src: siteInspiraMobile, kind: "product", position: "50% 0%" },
   siteOpenImpro: { src: siteOpenImpro, kind: "product", position: "50% 0%" },
   siteOmi: { src: siteOmi, kind: "product", position: "50% 0%" },
+  ticketConfirmed: { src: ticketConfirmed, kind: "product" },
 };

@@ -39,9 +39,26 @@ export type MediaKey =
   | "siteInspira"
   | "siteInspiraMobile"
   | "siteOpenImpro"
-  | "siteOmi";
+  | "siteOmi"
+  | "ticketConfirmed";
 
 type MediaText = { alt: string; caption: string };
+
+export type WeekSlot = "mon" | "build" | "thu" | "friAm" | "friPm" | "weekend";
+
+/**
+ * A real WhatsApp conversation with the 777 bot (6 November, 6:30 p.m.),
+ * quoted as written. The customer's name is left out on purpose.
+ */
+export const realChat: { from: "customer" | "bot"; text: string }[] = [
+  { from: "customer", text: "Hola" },
+  { from: "customer", text: "Te puedo comprar otra boleta ?" },
+  {
+    from: "bot",
+    text: "🎭 ¡Hola! ❤️ ¿Qué función te interesa?\n\n1️⃣ Jaguar Negro · Lo mágico de la amistad (777) · 12 cupos\n2️⃣ Objeto de Amor (777) · 40 cupos\n\nResponde con el número o el nombre de la función y te ayudamos con la compra.\n\n🙋 ¿Prefieres hablar con alguien del equipo? Escribe hablar con alguien.",
+  },
+  { from: "customer", text: "Jaguar negro" },
+];
 
 
 type Client = {
@@ -149,6 +166,26 @@ export type SiteContent = {
   notFound: { title: string; body: string; back: string };
   todoLabel: string;
   media: Record<MediaKey, MediaText> & { credits: string; railLabel: string };
+  /** "Aquí y ahora": the week as the page's spine. Prototype at /ahora. */
+  now: {
+    metaTitle: string;
+    /** "{day}" and "{time}" are filled in with the current time in Bogotá. */
+    clock: string;
+    rightNow: string;
+    fallback: string;
+    here: string;
+    weekTitle: string;
+    week: { id: WeekSlot; day: string; title: string; body: string; now: string }[];
+    friday: {
+      title: string;
+      intro: string;
+      chatLabel: string;
+      customer: string;
+      bot: string;
+      steps: { time: string; title: string; body?: string }[];
+      ticketCaption: string;
+    };
+  };
   ui: {
     illustrative: string;
     footer: string;
@@ -381,8 +418,39 @@ const en: SiteContent = {
     siteInspiraMobile: { alt: "The Inspira Impro Fest ticketing site on a phone.", caption: "inspiraimprofest.art on a phone" },
     siteOpenImpro: { alt: "The openimpro.tech home page: a graph of improv companies drawn as planets.", caption: "openimpro.tech" },
     siteOmi: { alt: "The Omi Farm Colombia home page over a photo of fields in Boyacá.", caption: "omifarmcolombia.com" },
+    ticketConfirmed: { alt: "777 payment confirmation: Jaguar Negro, Friday 6 November, 8 p.m., Tribu Artclub, 2 tickets, with a QR code for the entrance.", caption: "Payment confirmed" },
     credits: "Photographs: Camilo (777), Gio and Kim (Proyecto Cocoloco).",
     railLabel: "Clients, scroll sideways",
+  },
+  now: {
+    metaTitle: "Here and now",
+    clock: "It's {day}, {time} in Bogotá.",
+    rightNow: "Right now:",
+    fallback: "Every week in Bogotá, the same cycle.",
+    here: "You are here",
+    weekTitle: "One week at im-pro.tech",
+    week: [
+      { id: "mon", day: "Monday", title: "Notes", body: "Feedback from the weekend shows comes in.", now: "feedback from the weekend shows is coming in." },
+      { id: "build", day: "Tuesday to Wednesday", title: "Build", body: "We build what the weekend asked for.", now: "we're building what the weekend asked for." },
+      { id: "thu", day: "Thursday", title: "Ship", body: "Changes go live.", now: "this week's changes are going live." },
+      { id: "friAm", day: "Friday morning", title: "Omi Farm", body: "Sales meeting with Omi Farm. The weekend's development plan comes out of it.", now: "sales meeting with Omi Farm, planning the weekend's work." },
+      { id: "friPm", day: "Friday night", title: "Box office", body: "The WhatsApp bot answers, payments confirm, the QR opens the door.", now: "the box office is open, the bot is answering and QR codes are opening doors." },
+      { id: "weekend", day: "Weekend", title: "Shows", body: "The shows run on these systems.", now: "it's show time, and the shows are running on these systems." },
+    ],
+    friday: {
+      title: "Friday, 6:30 p.m.",
+      intro: "Two hours before an 8 p.m. show at Tribu Artclub. A real conversation from 6 November.",
+      chatLabel: "WhatsApp conversation with the 777 bot",
+      customer: "Customer",
+      bot: "Bot",
+      steps: [
+        { time: "6:30 p.m.", title: "Someone writes on WhatsApp.", body: "No form, no login: a message, the way people already talk." },
+        { time: "6:30 p.m.", title: "The bot answers in the same minute.", body: "With the seats left for each show. Common questions run on a deterministic flow; AI only takes the long tail." },
+        { time: "Before the show", title: "Payment confirmed. The ticket arrives with its QR.", body: "Mercado Pago or bank transfer with a receipt photo." },
+        { time: "8:00 p.m.", title: "Doors open. The QR is scanned at the door.", body: "And then the show is the only thing that matters." },
+      ],
+      ticketCaption: "A real confirmation for that night's show, sent with Open Impro. QR and code blurred.",
+    },
   },
   ui: {
     illustrative: "Illustrative",
@@ -554,8 +622,39 @@ const es: SiteContent = {
     siteInspiraMobile: { alt: "El sitio de boletería de Inspira Impro Fest en un celular.", caption: "inspiraimprofest.art en un celular" },
     siteOpenImpro: { alt: "La página de inicio de openimpro.tech: un grafo de compañías de impro dibujadas como planetas.", caption: "openimpro.tech" },
     siteOmi: { alt: "La página de inicio de Omi Farm Colombia sobre una foto de cultivos en Boyacá.", caption: "omifarmcolombia.com" },
+    ticketConfirmed: { alt: "Confirmación de pago de 777: Jaguar Negro, viernes 6 de noviembre, 8 p. m., Tribu Artclub, 2 boletas, con un código QR para el ingreso.", caption: "Pago confirmado" },
     credits: "Fotografías: Camilo (777), Gio y Kim (Proyecto Cocoloco).",
     railLabel: "Clientes, desplázate hacia los lados",
+  },
+  now: {
+    metaTitle: "Aquí y ahora",
+    clock: "Es {day}, {time} en Bogotá.",
+    rightNow: "Ahora mismo:",
+    fallback: "Cada semana en Bogotá, el mismo ciclo.",
+    here: "Estás aquí",
+    weekTitle: "Una semana en im-pro.tech",
+    week: [
+      { id: "mon", day: "Lunes", title: "Notas", body: "Llega la retroalimentación de las funciones del fin de semana.", now: "está llegando la retroalimentación de las funciones del fin de semana." },
+      { id: "build", day: "Martes a miércoles", title: "Construir", body: "Construimos lo que pidió el fin de semana.", now: "estamos construyendo lo que pidió el fin de semana." },
+      { id: "thu", day: "Jueves", title: "Salir en vivo", body: "Los cambios salen en vivo.", now: "los cambios de la semana están saliendo en vivo." },
+      { id: "friAm", day: "Viernes en la mañana", title: "Omi Farm", body: "Reunión de ventas con Omi Farm. De ahí sale el plan de desarrollo del fin de semana.", now: "reunión de ventas con Omi Farm, planeando el trabajo del fin de semana." },
+      { id: "friPm", day: "Viernes en la noche", title: "Taquilla", body: "El bot de WhatsApp responde, los pagos se confirman, el QR abre la puerta.", now: "la taquilla está abierta, el bot está respondiendo y los QR están abriendo puertas." },
+      { id: "weekend", day: "Fin de semana", title: "Funciones", body: "Las funciones corren sobre estos sistemas.", now: "es hora de función, y las funciones están corriendo sobre estos sistemas." },
+    ],
+    friday: {
+      title: "Viernes, 6:30 p. m.",
+      intro: "Dos horas antes de una función de las 8 p. m. en Tribu Artclub. Una conversación real del 6 de noviembre.",
+      chatLabel: "Conversación de WhatsApp con el bot de 777",
+      customer: "Cliente",
+      bot: "Bot",
+      steps: [
+        { time: "6:30 p. m.", title: "Alguien escribe por WhatsApp.", body: "Sin formularios ni contraseñas: un mensaje, como la gente ya habla." },
+        { time: "6:30 p. m.", title: "El bot responde en el mismo minuto.", body: "Con los cupos que quedan en cada función. Las preguntas comunes van por un flujo determinista; la IA solo toma la cola larga." },
+        { time: "Antes de la función", title: "Pago confirmado. La boleta llega con su QR.", body: "Mercado Pago o transferencia con foto del comprobante." },
+        { time: "8:00 p. m.", title: "Se abren las puertas. El QR se escanea en la entrada.", body: "Y desde ahí, lo único que importa es la función." },
+      ],
+      ticketCaption: "Una confirmación real para la función de esa noche, enviada con Open Impro. QR y código difuminados.",
+    },
   },
   ui: {
     illustrative: "Ilustrativo",
