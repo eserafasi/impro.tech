@@ -7,13 +7,13 @@ import type { SectionProps } from "./types";
 export function Services({ t }: SectionProps) {
   const s = t.services;
   return (
-    <section id="work" className="services section" aria-labelledby="services-title">
+    <section className="services section" aria-labelledby="services-title">
       <div className="container diptych">
         <div className="pane-sticky">
           <h2 id="services-title" className="h2">
             {s.title}
           </h2>
-          <Figure t={t} id="stage777" sizes="(min-width: 60rem) 40vw, 100vw" className="services-photo" />
+          <Figure t={t} id="audience777" sizes="(min-width: 60rem) 40vw, 100vw" className="services-photo" />
         </div>
         <ol className="pane-scroll">
           {s.items.map((item) => (

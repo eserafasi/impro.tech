@@ -1,41 +1,48 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { Figure } from "@/components/shared/Figure";
+import { NowLine } from "@/components/now/NowLine";
 import type { SectionProps } from "./types";
 
 /**
- * Poster hero: a stage photo seen through an añil doorway in the sandstone
- * wall. On load the two door leaves slide apart (CSS only, once); with reduced
- * motion, or without CSS animation support, the door is simply open.
+ * Here and now: the audience of Maestro holding up their phone lights, and
+ * the time in Bogotá with what im-pro.tech is doing at this moment.
  */
-export function Hero({ t }: SectionProps) {
+export function Hero({ t, lang }: SectionProps) {
   const h = t.hero;
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="doorway">
-        <Figure t={t} id="maestroBows" sizes="100vw" eager caption={false} className="hero-photo" />
-        <div className="leaf leaf-start" aria-hidden="true" />
-        <div className="leaf leaf-end" aria-hidden="true" />
-        <div className="hero-scrim" aria-hidden="true" />
-        <div className="hero-content">
-          <h1 id="hero-title" className="display">
-            {h.brand}
+    <section className="now-hero" aria-labelledby="hero-title">
+      <Figure t={t} id="maestroAudience" sizes="100vw" eager caption={false} className="now-hero-photo" />
+      <div className="now-hero-scrim" aria-hidden="true" />
+      <div className="container now-hero-content">
+        <Suspense fallback={<NowLine t={t.now} lang={lang} />}>
+          <NowLineAtRequest t={t} lang={lang} />
+        </Suspense>
+        <div className="now-brand">
+          <h1 id="hero-title" className="now-h1">
+            <span className="now-h1-brand">{h.brand}</span>
+            <span className="now-tagline">{h.tagline}</span>
           </h1>
-          <p className="lead">{h.tagline}</p>
           <div className="actions">
-            <a className="btn btn-primary" href="#work">
+            <a className="btn btn-gel" href="#work">
               {h.ctaWork}
             </a>
             <a className="btn btn-ghost" href="#contact">
               {h.ctaContact}
             </a>
           </div>
-          <p className="founded">{h.founded}</p>
-          <p className="where">
-            <span>{h.place}</span>
-            <span className="num">{h.timezone}</span>
-          </p>
         </div>
-        <p className="hero-caption">{t.media.maestroBows.caption}</p>
       </div>
+      <p className="now-caption">{t.media.maestroAudience.caption}</p>
     </section>
   );
+}
+
+/**
+ * The time is read at request time on the server, so the clock arrives in the
+ * HTML (no wait for JavaScript); the client keeps it ticking from there.
+ */
+async function NowLineAtRequest({ t, lang }: SectionProps) {
+  await connection();
+  return <NowLine t={t.now} lang={lang} initial={new Date().toISOString()} />;
 }

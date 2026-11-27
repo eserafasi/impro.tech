@@ -185,6 +185,8 @@ export type SiteContent = {
       steps: { time: string; title: string; body?: string }[];
       ticketCaption: string;
     };
+    omi: { title: string; body: string };
+    shows: { title: string; intro: string };
   };
   ui: {
     illustrative: string;
@@ -213,7 +215,7 @@ const CONTACT_EMAIL: Copy = "TODO: contact email (e.g. hola@im-pro.tech)";
 const clientsBase = {
   cocoloco: {
     id: "cocoloco",
-    media: "reunionCast" as const,
+    media: "maestroCast" as const,
     name: "Proyecto Cocoloco",
     url: "TODO: Proyecto Cocoloco website URL",
     urlLabel: "",
@@ -381,7 +383,6 @@ const en: SiteContent = {
     title: "Who's behind it",
     name: "Rafa Forero",
     lines: [
-      "Software engineer, improviser and actor-trainer in Bogotá.",
       "Before im-pro.tech: Senior Lead Developer Support Engineer at Unity Technologies (2021 – 2025).",
       "Improv director and actor-trainer (Proyecto Cocoloco, 777). Certified breathwork facilitator (The Breath Act).",
     ],
@@ -450,6 +451,14 @@ const en: SiteContent = {
         { time: "8:00 p.m.", title: "Doors open. The QR is scanned at the door.", body: "And then the show is the only thing that matters." },
       ],
       ticketCaption: "A real confirmation for that night's show, sent with Open Impro. QR and code blurred.",
+    },
+    omi: {
+      title: "Omi Farm Colombia",
+      body: "The family fertilizer company in Tunja, Boyacá. I'm its CTO and I'm rebuilding its website. The Friday morning sales meeting sets the weekend's development plan.",
+    },
+    shows: {
+      title: "What happens on stage",
+      intro: "Proyecto Cocoloco and 777, on the nights these systems open the doors for.",
     },
   },
   ui: {
@@ -585,7 +594,6 @@ const es: SiteContent = {
     title: "Quién está detrás",
     name: "Rafa Forero",
     lines: [
-      "Ingeniero de software, improvisador y formador de actores en Bogotá.",
       "Antes de im-pro.tech: Senior Lead Developer Support Engineer en Unity Technologies (2021 – 2025).",
       "Director de improvisación y formador de actores (Proyecto Cocoloco, 777). Facilitador certificado de breathwork (The Breath Act).",
     ],
@@ -654,6 +662,14 @@ const es: SiteContent = {
         { time: "8:00 p. m.", title: "Se abren las puertas. El QR se escanea en la entrada.", body: "Y desde ahí, lo único que importa es la función." },
       ],
       ticketCaption: "Una confirmación real para la función de esa noche, enviada con Open Impro. QR y código difuminados.",
+    },
+    omi: {
+      title: "Omi Farm Colombia",
+      body: "La empresa familiar de fertilizantes en Tunja, Boyacá. Soy su CTO y estoy reconstruyendo su sitio web. La reunión de ventas del viernes en la mañana define el plan de desarrollo del fin de semana.",
+    },
+    shows: {
+      title: "Lo que pasa en escena",
+      intro: "Proyecto Cocoloco y 777, en las noches a las que estos sistemas les abren la puerta.",
     },
   },
   ui: {

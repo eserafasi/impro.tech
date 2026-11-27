@@ -1,7 +1,7 @@
-/* Hallmark · shape: doors onto the stage, eight sections · genre: editorial · theme: custom · job: hire · idea: "every Barichara door opens onto a stage: the añil systems im-pro.tech builds let the shows behind them happen" · vibe: "sandstone wall, añil doors, gel-lit stages"
- * paper: oklch(84% 0.035 78) · accent: oklch(36% 0.13 262) añil · display: Alegreya · body: Alegreya, Alegreya Sans for systems · hero: Poster, the owner's Maestro photo seen through an añil doorway whose leaves part on load · nav: edge-aligned, wordmark and four links · footer: the night door with email, links and photo credits · imagery: ten owner photos (Camilo, Gio, Kim) and four captures of the live sites · signature: the añil door leaves parting on the stage
- * axes: mid/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, the door leaves delay LCP about 0.7s; shortened to 750ms with no delay, the trade-off is the owner's call */
+/* Hallmark · shape: one week at im-pro.tech, six chapters · genre: editorial · theme: custom · job: hire · idea: "aquí y ahora: the page knows the time in Bogotá and shows the moment of the week happening now, like a scene" · vibe: "stage black, gel light, the present moment"
+ * paper: oklch(94% 0.012 80) house lights / oklch(13% 0.012 285) stage · accent: gel amber oklch(82% 0.13 75) · display: Alegreya · body: Alegreya, Alegreya Sans for systems · hero: the Maestro audience with phone lights, the live Bogotá clock and what is happening now · nav: edge-aligned over the photo · footer: stage black with email, links and photo credits · imagery: ten owner photos, four live-site captures, a real WhatsApp chat and a real payment confirmation · signature: "You are here" on the moment of the week it is right now
+ * axes: light/roman-serif/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, the live clock is the LCP element (server-rendered, still ~2.9s simulated); the real chat and client cards run past 80 words a screen */
 /* Hallmark · waive 23 · posture committed, the añil is the door surface, not a signal · Barichara's añil doors are the material that holds every tech section */
 /* Hallmark · waive 82 · one svg, an illustrative ticket QR labelled as such · the QR shows what a ticket validated at the door looks like, not a count */
 /* Hallmark · waive 26b · no form controls and no aria-disabled on the page · nothing on this site can be disabled, links and the theme toggle only */
@@ -74,6 +74,17 @@
   --gel-amber: oklch(82% 0.13 75);
   --gel-green: oklch(78% 0.14 165);
   --gel-blue: oklch(74% 0.11 262);
+  /* House lights on: the light theme of the same stage */
+  --house-paper: oklch(94% 0.012 80);
+  --house-paper-2: oklch(90% 0.016 78);
+  --house-ink: oklch(19% 0.02 285);
+  --house-muted: oklch(38% 0.02 285);
+  --house-rule: oklch(76% 0.02 80);
+  --house-amber: oklch(50% 0.12 62);
+  --house-green: oklch(46% 0.11 165);
+  --house-blue: oklch(44% 0.14 262);
+  --house-purple: oklch(88% 0.035 305);
+  --stage-black-3: oklch(24% 0.02 285);
   /* Ticket paper: the box office, the WhatsApp chat */
   --ticket-paper: oklch(94% 0.03 85);
   --ticket-card: oklch(99% 0.006 85);

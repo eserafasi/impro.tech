@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 
 /**
- * The current time, refreshed every 30 seconds. `null` until mounted, so the
- * server render and the first client render match (no hydration mismatch).
+ * The current time, refreshed every 30 seconds. Starts from `initial` (the
+ * server's request time) when given, otherwise `null` until mounted, so the
+ * server render and the first client render always match.
  */
-export function useNow(): Date | null {
-  const [now, setNow] = useState<Date | null>(null);
+export function useNow(initial?: string): Date | null {
+  // With a server-rendered instant, the first client render matches the HTML.
+  const [now, setNow] = useState<Date | null>(() => (initial ? new Date(initial) : null));
   useEffect(() => {
     const tick = () => setNow(new Date());
     tick();

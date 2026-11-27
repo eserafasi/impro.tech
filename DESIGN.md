@@ -5,33 +5,28 @@ Written from the built site (direction B, "the Barichara door"). Tokens live in
 
 ## The idea
 
-**Doors onto the stage.** The page is a Barichara wall: sandstone, with añil
-doors. Every door opens onto a stage. The doors are the systems im-pro.tech
-builds; the photographs behind them are the shows those systems make possible.
+**Aquí y ahora (here and now).** Like improv, and like the way im-pro.tech
+works, the page brings the visitor into the present moment. It knows the time
+in Bogotá (UTC-5) and says what is happening right now in the im-pro.tech week:
 
-- **Signature:** the hero is the owner's Maestro photo seen through an añil
-  doorway. On load the two door leaves slide apart (750 ms, once, CSS only).
-  With `prefers-reduced-motion` the door is simply open. It costs about 0.7 s of
-  Lighthouse LCP (see Quality bar).
-- **One scroll pattern:** the services section is a sticky diptych (the 777
-  stage photo pinned, the three services scrolling past); their artifacts
-  fade in with a CSS scroll timeline where supported.
-- **Pictures:** ten owner photos (Camilo for 777; Gio and Kim for Proyecto
-  Cocoloco) and four captures of the live sites (777impro.art,
-  inspiraimprofest.art, openimpro.tech, omifarmcolombia.com), all in
-  `src/assets` and mapped in `src/content/media.ts`. Alt text, captions and
-  credits live in `site.ts`.
+| Moment | Chapter on the page |
+| --- | --- |
+| Monday: notes from the weekend shows | the clients rail |
+| Tuesday to Wednesday: build | services, Open Impro |
+| Thursday: changes go live | Built on Supabase, the live counter |
+| Friday morning: Omi Farm sales meeting, the weekend's plan | Omi Farm |
+| Friday night: box office | one real Friday (the 6 Nov WhatsApp chat, the real confirmation), Inspira |
+| Weekend: shows | the photographs |
 
-## Sections
-
-1. Hero: Poster through the doorway.
-2. Tickets, bots and dashboards: sticky diptych.
-3. Four stages and a farm: a rail of client cards led by their site or a photo.
-4. ~300 tickets, one festival: showcase of the Inspira site (desktop and phone) and figures.
-5. Open Impro: split with the live planet graph.
-6. Built on Supabase: añil bento led by the live ticket counter.
-7. Who's behind it: split with Rafa on Maestro and the stage/support-queue line.
-8. Contact: the night door, with photo credits.
+- **Signature:** "You are here" lights the current moment on the week strip
+  and on its chapter (`src/lib/now.ts`, `src/components/now/`).
+- **Rendering:** the clock is rendered on the server at request time
+  (`connection()` inside Suspense) and keeps ticking on the client.
+- **Light and dark:** dark is the stage (black, gel light from the owner's
+  photos); light is "house lights on" (warm light ground). Tech consoles stay
+  dark in both.
+- **Privacy:** the customer's name is left out of the chat; the QR and code on
+  the confirmation are blurred.
 
 ## Colour
 
@@ -91,8 +86,8 @@ screenshots). Each carries a visible `TODO:` from `site.ts`.
 
 ## Quality bar (checked at the last build)
 
-- Lighthouse mobile (median of 3 runs): Accessibility, Best Practices and SEO
-  100; Performance 91 on `/` and 94 on `/es` with the door animation, 93–96
-  without it.
+- Lighthouse mobile (3 runs each): Accessibility, Best Practices and SEO 100;
+  CLS 0; Performance 84–95 (medians about 90 on `/`, 92 on `/es`). The LCP
+  element is the live clock.
 - CLS 0 on every page.
-- Hallmark sloplint (render tier): 0 FAIL; waivers for 23, 26b and 82 recorded in the CSS stamp.
+- Hallmark sloplint (render tier): one open Floor finding, gate 58 (98 to 109 words on the densest screens: the client cards and the real chat); waivers for 26b and 82 in the CSS stamp.

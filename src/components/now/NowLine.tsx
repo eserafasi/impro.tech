@@ -10,13 +10,15 @@ import { useNow } from "./useNow";
  * Before hydration (and without JS) it shows the timeless fallback line in
  * the same reserved space, so nothing shifts.
  */
-export function NowLine({ t, lang }: { t: SiteContent["now"]; lang: Locale }) {
-  const now = useNow();
+export function NowLine({ t, lang, initial }: { t: SiteContent["now"]; lang: Locale; initial?: string }) {
+  const now = useNow(initial);
   if (!now) {
     return (
       <div className="nowline" aria-live="off">
-        <p className="nowline-clock">{t.fallback}</p>
-        <p className="nowline-activity">&nbsp;</p>
+        <p className="nowline-clock">
+          {t.fallback}
+          <span className="nowline-activity">&nbsp;</span>
+        </p>
       </div>
     );
   }
@@ -26,9 +28,11 @@ export function NowLine({ t, lang }: { t: SiteContent["now"]; lang: Locale }) {
   const slot = t.week.find((w) => w.id === slotAt(now));
   return (
     <div className="nowline">
-      <p className="nowline-clock">{t.clock.replace("{day}", day).replace("{time}", time)}</p>
-      <p className="nowline-activity">
-        <span className="nowline-label">{t.rightNow}</span> {slot?.now}
+      <p className="nowline-clock">
+        {t.clock.replace("{day}", day).replace("{time}", time)}
+        <span className="nowline-activity">
+          <span className="nowline-label">{t.rightNow}</span> {slot?.now}
+        </span>
       </p>
     </div>
   );

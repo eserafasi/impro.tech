@@ -16,11 +16,12 @@ export function Week({ t }: { t: SiteContent["now"] }) {
       {t.week.map((w, i) => {
         const isNow = w.id === current;
         return (
-          <li key={w.id} className={`week-slot gel-${i % 3}`} data-now={isNow || undefined} aria-current={isNow ? "time" : undefined}>
-            {isNow && <span className="week-here">{t.here}</span>}
-            <p className="week-day">{w.day}</p>
-            <h3 className="week-title">{w.title}</h3>
-            <p className="week-body">{w.body}</p>
+          <li key={w.id} className={`week-slot gel-${i % 3}`} data-now={isNow || undefined}>
+            <a href={`#${w.id}`} className="week-link" aria-current={isNow ? "time" : undefined}>
+              {isNow && <span className="week-here">{t.here}</span>}
+              <span className="week-day">{w.day}</span>
+              <span className="week-title">{w.title}</span>
+            </a>
           </li>
         );
       })}

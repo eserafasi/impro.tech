@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { Copy } from "@/components/shared/Todo";
-import { Figure } from "@/components/shared/Figure";
 import { LiveCounter } from "@/components/shared/LiveCounter";
 import { getTicketsThisMonth, hasSupabase, supabaseAnonKey, supabaseUrl } from "@/lib/stats";
 import { htmlLang } from "@/lib/i18n";
@@ -54,13 +53,6 @@ export function BuiltOnSupabase({ t, lang }: SectionProps) {
             <p>{s.ai.body}</p>
           </div>
 
-          <div className="panel tile-cycle">
-            <Figure t={t} id="audience777" sizes="(min-width: 60rem) 30vw, 100vw" className="cycle-photo" />
-            <div>
-              <h3 className="h3 tech">{s.cycle.title}</h3>
-              <p>{s.cycle.body}</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
